@@ -1,6 +1,6 @@
 """Publish a markdown note (e.g. straight from the Obsidian vault) to the blog.
 
-    python tools/publish_post.py "G:\\My Drive\\Notes\\Obsidian\\Atlas\\Some Note.md"
+    python tools/publish_post.py "C:\\Obsidian\\Atlas\\Some Note.md"
     python tools/publish_post.py note.md --title "Better title" --tags "ROS 2,writing" --cover img/w960/proj-roboeye.webp
 
 What it does:
