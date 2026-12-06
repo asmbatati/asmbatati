@@ -6,8 +6,8 @@
 
 import { PROFILE, STATS, RESEARCH_STATS, SITEMAP, SHOWCASE, EVENTS, PROJECTS, ACTIVE_PROJECTS, JOURNEY, ROBOTS, PRINTS, PATENTS, SKILLS, REPOS, ORGS,
          TEACHING, QUALS, EDUCATION, PUBS, TAXONOMY, ARCH, RESEARCH_MAP, RESEARCH_PLATES, WEBWORK, WEBWORK_GROUPS, WEBWORK_STANDALONE,
-         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=72";
-import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=72";
+         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=73";
+import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=73";
 
 const gsap = window.gsap, ST = window.ScrollTrigger;
 gsap.registerPlugin(ST);
@@ -872,10 +872,10 @@ function renderActiveProjects() {
   window.__cursorBind?.();
 }
 
-const PROJ_CATS = () => [["all", T().proj_all], ["aerial", T().proj_aerial], ["ground", T().proj_ground], ["sensor", T().proj_sensor]];
+const PROJ_CATS = () => [["all", T().proj_all], ["aerial", T().proj_aerial], ["ground", T().proj_ground], ["sensor", T().proj_sensor], ["mech", T().proj_mech], ["research", T().proj_research], ["software", T().proj_software]];
 function renderProjects() {
   const fr = $("#projFilter"); if (!fr) return; fr.innerHTML = "";
-  PROJ_CATS().forEach(([v, label]) => {
+  PROJ_CATS().filter(([v]) => v === "all" || PROJECTS.some(p => p.cat === v)).forEach(([v, label]) => {
     const b = el("button", "proj-chip" + (projCat === v ? " on" : ""), label);
     b.addEventListener("click", () => { projCat = v; renderProjects(); });
     fr.append(b);
@@ -1192,7 +1192,7 @@ function paintVisits() {
    mount the (hidden) editor. Dynamic-imported + best-effort, so a Supabase/CDN
    failure can never break the public site. ── */
 const rerender = () => { applyLang(); requestAnimationFrame(() => ST.refresh()); };
-import("./admin.js?v=72").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
+import("./admin.js?v=73").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
 
 /* ════════════ MOTION ════════════ */
 addEventListener("load", () => {

@@ -15,7 +15,7 @@
 import * as THREE from "three";
 import { STLLoader } from "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/loaders/STLLoader.js";
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/loaders/GLTFLoader.js";
-import { GALLERY, REPOS, IMG } from "./data.js?v=72";
+import { GALLERY, REPOS, IMG } from "./data.js?v=73";
 
 const qs = s => document.querySelector(s);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
@@ -274,7 +274,7 @@ function viewDesign(host) {
    mid greys a muted sage, darks the deep greens; strongly coloured parts become the accents,
    warm hues gold, cool hues the mid green, greens the light green. */
 // the assembly files' version: change it whenever a model is replaced, so no browser keeps the old one
-const ASM_V = "20261206h";
+const ASM_V = "20261206i";
 const PAL = c => {
   const hsl = {}; (c || new THREE.Color(0xcccccc)).getHSL(hsl);
   if (hsl.s > 0.35 && hsl.l > 0.15 && hsl.l < 0.9) {
