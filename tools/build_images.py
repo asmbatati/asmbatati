@@ -27,6 +27,8 @@ MANIFEST = {
     "proj-ros2-survey":    r"cad\ROS2Survey\journey\ros-j-domains.png",   # the survey's own chart
     "proj-rosnavbench":    r"cad\ROSNavBench\journey\rnb-j-run.png",       # a run, from the demo video
     "proj-khattat3d":     r"cad\Khattat3D\journey\k3d-j-editor.png",    # the live app's 3D editor
+    "proj-obsidian-plugins": r"cad\ObsidianPlugins\journey\e3d-j-viewer.png",  # the viewer's README screenshot
+    "proj-portfolio-site":   r"cad\PortfolioSite\journey\pf-j-home.png",       # the live home page
     "proj-vtol-build":  r"robots\IMG-20230606-WA0001.jpg",
     # robots gallery (real, screened)
     "rob-quad-gym":     r"robots\IMG-20240603-WA0003.jpg",
@@ -47,7 +49,7 @@ MANIFEST = {
 # Project journeys (17 Nov 2026): every file in cad/<project>/journey becomes a slug
 # (its lower-case stem; a camera's IMGyyyymmdd… becomes amir-j-build-yyyymmdd),
 # each screened by hand before it is put there.
-for _proj in ("AMIR", "RoboEye", "RoadLines", "iHunter", "TAER", "FASEEH", "RoboFleet", "RPW", "Shuttle", "UAVArm", "AirTrack", "AgriDrone", "GPSDenied", "Gen3D", "NEUROSX", "Go2", "MotionReducer", "ROS2Survey", "ROSNavBench", "Khattat3D"):
+for _proj in ("AMIR", "RoboEye", "RoadLines", "iHunter", "TAER", "FASEEH", "RoboFleet", "RPW", "Shuttle", "UAVArm", "AirTrack", "AgriDrone", "GPSDenied", "Gen3D", "NEUROSX", "Go2", "MotionReducer", "ROS2Survey", "ROSNavBench", "Khattat3D", "ObsidianPlugins", "PortfolioSite"):
     _d = os.path.join(SRC_BASE, "cad", _proj, "journey")
     if os.path.isdir(_d):
         for _f in sorted(os.listdir(_d)):
