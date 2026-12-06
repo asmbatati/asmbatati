@@ -6,8 +6,8 @@
 
 import { PROFILE, STATS, RESEARCH_STATS, SITEMAP, SHOWCASE, EVENTS, PROJECTS, ACTIVE_PROJECTS, JOURNEY, ROBOTS, PRINTS, PATENTS, SKILLS, REPOS, ORGS,
          TEACHING, QUALS, EDUCATION, PUBS, TAXONOMY, ARCH, RESEARCH_MAP, RESEARCH_PLATES, WEBWORK, WEBWORK_GROUPS, WEBWORK_STANDALONE,
-         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=78";
-import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=78";
+         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=79";
+import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=79";
 
 const gsap = window.gsap, ST = window.ScrollTrigger;
 gsap.registerPlugin(ST);
@@ -1195,7 +1195,7 @@ function paintVisits() {
    mount the (hidden) editor. Dynamic-imported + best-effort, so a Supabase/CDN
    failure can never break the public site. ── */
 const rerender = () => { applyLang(); requestAnimationFrame(() => ST.refresh()); };
-import("./admin.js?v=78").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
+import("./admin.js?v=79").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
 
 /* ════════════ MOTION ════════════ */
 addEventListener("load", () => {
@@ -1357,7 +1357,8 @@ $("#hamburger").addEventListener("click", () => { $("#hamburger").classList.togg
    Deep links (6 Dec 2026, for the portfolio deck): #page/target opens a page and then
    something on it. #projects/<id> opens a project's panel (PROJECTS or ACTIVE_PROJECTS);
    #projects/patents, #quals/msc, #quals/bsc, #quals/certs, #quals/programs and
-   #quals/awards scroll to that section. An unknown target just opens the page. */
+   #quals/awards scroll to that section; #gallery/photos, #gallery/events and
+   #gallery/awards open that showcase and scroll to it. An unknown target just opens the page. */
 const ROUTE_PAGES = ["research", "projects", "gallery", "teaching", "affil", "quals", "articles"];
 const DEEP_SECTIONS = { projects: { patents: "#patents-sec" },
   quals: { msc: "#q-msc", bsc: "#q-bsc", certs: "#qCertsH", programs: "#qProgramsH", awards: "#qAwardsH" } };
@@ -1366,7 +1367,8 @@ function routeDeep(hash) {
   if (!ROUTE_PAGES.includes(page)) return false;
   if (!target) { switchPage(page); return true; }
   const proj = page === "projects" && [...PROJECTS, ...ACTIVE_PROJECTS].find(p => p.id === target);
-  const sel = DEEP_SECTIONS[page]?.[target];
+  const show = page === "gallery" && ["photos", "events", "awards"].includes(target) ? target : null;
+  const sel = show ? `#em${show[0].toUpperCase()}${show.slice(1)}` : DEEP_SECTIONS[page]?.[target];
   if (proj || sel) { sectionJump = true; setTimeout(() => { sectionJump = false; }, 3500); }
   switchPage(page);
   // a timer, not requestAnimationFrame: a link opened in a background tab still lands
@@ -1386,6 +1388,7 @@ function routeDeep(hash) {
     const lifted = () => { const l = $("#loader"); return !l || getComputedStyle(l).display === "none"; };
     setTimeout(() => {
       history.replaceState(null, "", want);
+      if (show && openEmblem !== show) toggleShowcase(show);   // a closed showcase has no height to land on
       let held = 0, n = 0;
       const id = setInterval(() => { n++; land(); const t = $(sel);
         held = lifted() && t && Math.abs(scrollY - at(t)) <= 24 ? held + 1 : 0;

@@ -1699,7 +1699,7 @@ export const ACTIVE_PROJECTS = [
     blurb: "Localization systems for high-altitude UAV navigation with no GNSS fix — the outdoor counterpart to the indoor VIO work.",
     blurb_ar: "أنظمة تموضع لملاحة الطائرات المسيّرة على ارتفاعات عالية دون إشارة أقمار — النظير الخارجي لعمل التموضع البصري-القصوري الداخلي.",
     lead: "Dr. Muhammad Bilal Kadri (PI)", lead_ar: "د. محمد بلال قادري (الباحث الرئيس)",
-    fund: "SAR 300K · PSDCARC", fund_ar: "٣٠٠ ألف ريال · PSDCARC",
+    fund: "SAR 300K · PSDSARC", fund_ar: "٣٠٠ ألف ريال · PSDSARC",
     state: "Phase 1 complete", state_ar: "اكتملت المرحلة الأولى",
     tech: ["Sensor fusion", "UAV", "GNSS-denied"] },
   { id: "ap-ihunter", title: "iHunter", title_ar: "آي-هنتر", cover: "ihunter-j-underside", kind: "Interceptor drone", kind_ar: "درون اعتراضية", year: "2022–",
