@@ -6,8 +6,8 @@
 
 import { PROFILE, STATS, RESEARCH_STATS, SITEMAP, SHOWCASE, EVENTS, PROJECTS, ACTIVE_PROJECTS, JOURNEY, ROBOTS, PRINTS, PATENTS, SKILLS, REPOS, ORGS,
          TEACHING, QUALS, EDUCATION, PUBS, TAXONOMY, ARCH, RESEARCH_MAP, RESEARCH_PLATES, WEBWORK, WEBWORK_GROUPS, WEBWORK_STANDALONE,
-         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=76";
-import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=76";
+         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=77";
+import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=77";
 
 const gsap = window.gsap, ST = window.ScrollTrigger;
 gsap.registerPlugin(ST);
@@ -243,6 +243,9 @@ function renderTeaching() {
 }
 
 /* ── Qualifications page ── */
+// #quals/msc and #quals/bsc land on these (deep links, 6 Dec 2026); read from the degree's
+// English name so that an override from the editor keeps its anchor
+function eduAnchor(e) { const d = e.deg || ""; return /^M\.Sc/.test(d) ? ' id="q-msc"' : /^B\.Sc/.test(d) ? ' id="q-bsc"' : ""; }
 function renderQuals() {
   const stats = $("#qStats");
   if (stats) { stats.innerHTML = ""; QUALS.stats.forEach(s => stats.append(el("div", "tstat", `<span class="tstat-n">${s.n}</span><span class="tstat-l">${pick(s, "label")}</span>`))); }
@@ -267,7 +270,7 @@ function renderQuals() {
          <a class="q-cv-btn magnetic" href="${PROFILE.cv}" download>${T().q_cv_get}</a></div>` : "";
 
   const edu = $("#qEdu");
-  if (edu) edu.innerHTML = EDUCATION.map(e => `<article class="teach-card card"><div class="teach-when">${pick(e, "when")}</div>
+  if (edu) edu.innerHTML = EDUCATION.map(e => `<article class="teach-card card"${eduAnchor(e)}><div class="teach-when">${pick(e, "when")}</div>
     <div class="teach-body"><div class="teach-head"><h4>${pick(e, "deg")}</h4></div>
     <p class="teach-org">${pick(e, "org")}</p>${pick(e, "extra") ? `<p class="teach-note">${pick(e, "extra")}</p>` : ""}
     ${expander(e.courses)}</div></article>`).join("");
@@ -1192,7 +1195,7 @@ function paintVisits() {
    mount the (hidden) editor. Dynamic-imported + best-effort, so a Supabase/CDN
    failure can never break the public site. ── */
 const rerender = () => { applyLang(); requestAnimationFrame(() => ST.refresh()); };
-import("./admin.js?v=76").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
+import("./admin.js?v=77").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
 
 /* ════════════ MOTION ════════════ */
 addEventListener("load", () => {
@@ -1293,7 +1296,7 @@ function wireFlow() {
 /* ── project panel + lightbox ── */
 const panel = $("#projPanel");
 function openProject(p) { $("#ppImg").src = IMG(p.cover || p.id, "w1600"); $("#ppImg").alt = pick(p, "title"); $("#ppKind").textContent = [pick(p, "kind"), p.year].filter(Boolean).join(" · "); $("#ppTitle").textContent = pick(p, "title"); $("#ppBlurb").textContent = pick(p, "blurb"); curProject = p; renderProjectJourney(p); panel.classList.add("active"); document.body.style.overflow = "hidden"; lenis?.stop(); }
-function closePanel() { panel.classList.remove("active"); panel.classList.remove("has-journey"); $("#ppJourney").querySelectorAll("video").forEach(v => v.pause()); document.body.style.overflow = ""; lenis?.start(); }
+function closePanel() { if (location.hash.startsWith("#projects/")) history.replaceState(null, "", "#projects"); panel.classList.remove("active"); panel.classList.remove("has-journey"); $("#ppJourney").querySelectorAll("video").forEach(v => v.pause()); document.body.style.overflow = ""; lenis?.start(); }
 
 /* ── the project's engineering journey (17 Nov 2026): the same 17 stages for every
    project; a stage the files hold nothing for is drawn as such, never dropped ── */
@@ -1350,5 +1353,46 @@ function closeMenu() { $("#hamburger").classList.remove("active"); $("#navMenu")
 addEventListener("scroll", () => $(".navbar").classList.toggle("scrolled", scrollY > 40), { passive: true });
 $("#hamburger").addEventListener("click", () => { $("#hamburger").classList.toggle("active"); $("#navMenu").classList.toggle("active"); });
 
-/* ── initial route (no curtain on first load — the loader already covers) ── */
-if (["#research", "#projects", "#gallery", "#teaching", "#affil", "#quals", "#articles"].includes(location.hash)) switchPage(location.hash.slice(1));
+/* ── initial route (no curtain on first load — the loader already covers) ──
+   Deep links (6 Dec 2026, for the portfolio deck): #page/target opens a page and then
+   something on it. #projects/<id> opens a project's panel (PROJECTS or ACTIVE_PROJECTS);
+   #projects/patents, #quals/msc, #quals/bsc, #quals/certs, #quals/programs and
+   #quals/awards scroll to that section. An unknown target just opens the page. */
+const ROUTE_PAGES = ["research", "projects", "gallery", "teaching", "affil", "quals", "articles"];
+const DEEP_SECTIONS = { projects: { patents: "#patents-sec" },
+  quals: { msc: "#q-msc", bsc: "#q-bsc", certs: "#qCertsH", programs: "#qProgramsH", awards: "#qAwardsH" } };
+function routeDeep(hash) {
+  const [page, target] = hash.replace(/^#/, "").split("/");
+  if (!ROUTE_PAGES.includes(page)) return false;
+  if (!target) { switchPage(page); return true; }
+  const proj = page === "projects" && [...PROJECTS, ...ACTIVE_PROJECTS].find(p => p.id === target);
+  const sel = DEEP_SECTIONS[page]?.[target];
+  if (proj || sel) { sectionJump = true; setTimeout(() => { sectionJump = false; }, 3500); }
+  switchPage(page);
+  // a timer, not requestAnimationFrame: a link opened in a background tab still lands
+  if (proj) setTimeout(() => { openProject(proj); history.replaceState(null, "", "#projects/" + proj.id); }, 120);
+  else if (sel) {
+    const want = "#" + page + "/" + target;
+    // measured from the layout, not the box on screen: a heading still in its reveal
+    // animation sits 40 px low, and landing on that would leave it under the navbar
+    const at = t => { let y = 0; for (let e = t; e; e = e.offsetParent) y += e.offsetTop; return Math.max(0, y - 70); };
+    let moved = false;                // the visitor scrolled: stop landing
+    ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+    const land = () => { const t = $(sel); if (!moved && t && location.hash === want && Math.abs(scrollY - at(t)) > 24) jumpTo(at(t)); };
+    // on a first load the page is sent back to the top when the loader lifts, after every
+    // image has loaded, at no fixed time: keep landing until the loader is gone and the
+    // section has held for two checks (at most about 9 s)
+    const lifted = () => { const l = $("#loader"); return !l || getComputedStyle(l).display === "none"; };
+    setTimeout(() => {
+      history.replaceState(null, "", want);
+      let held = 0, n = 0;
+      const id = setInterval(() => { n++; land(); const t = $(sel);
+        held = lifted() && t && Math.abs(scrollY - at(t)) <= 24 ? held + 1 : 0;
+        if (held >= 2 || moved || n > 30 || location.hash !== want) clearInterval(id); }, 300);
+    }, 120);
+  }
+  return true;
+}
+routeDeep(location.hash);
+// a link to the site followed while it is open changes only the hash: route it too
+addEventListener("hashchange", () => routeDeep(location.hash));
