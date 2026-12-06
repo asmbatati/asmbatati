@@ -43,7 +43,7 @@ MANIFEST = {
 # Project journeys (17 Nov 2026): every file in cad/<project>/journey becomes a slug
 # (its lower-case stem; a camera's IMGyyyymmdd… becomes amir-j-build-yyyymmdd),
 # each screened by hand before it is put there.
-for _proj in ("AMIR", "RoboEye", "RoadLines", "iHunter", "TAER", "FASEEH", "RoboFleet", "RPW", "Shuttle"):
+for _proj in ("AMIR", "RoboEye", "RoadLines", "iHunter", "TAER", "FASEEH", "RoboFleet", "RPW", "Shuttle", "UAVArm", "AirTrack", "AgriDrone", "GPSDenied", "Gen3D", "NEUROSX", "Go2"):
     _d = os.path.join(SRC_BASE, "cad", _proj, "journey")
     if os.path.isdir(_d):
         for _f in sorted(os.listdir(_d)):
