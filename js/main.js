@@ -6,8 +6,8 @@
 
 import { PROFILE, STATS, RESEARCH_STATS, SITEMAP, SHOWCASE, EVENTS, PROJECTS, ACTIVE_PROJECTS, JOURNEY, ROBOTS, PRINTS, PATENTS, SKILLS, REPOS, ORGS,
          TEACHING, QUALS, EDUCATION, PUBS, TAXONOMY, ARCH, RESEARCH_MAP, RESEARCH_PLATES, WEBWORK, WEBWORK_GROUPS, WEBWORK_STANDALONE,
-         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=77";
-import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=77";
+         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=78";
+import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=78";
 
 const gsap = window.gsap, ST = window.ScrollTrigger;
 gsap.registerPlugin(ST);
@@ -1195,7 +1195,7 @@ function paintVisits() {
    mount the (hidden) editor. Dynamic-imported + best-effort, so a Supabase/CDN
    failure can never break the public site. ── */
 const rerender = () => { applyLang(); requestAnimationFrame(() => ST.refresh()); };
-import("./admin.js?v=77").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
+import("./admin.js?v=78").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
 
 /* ════════════ MOTION ════════════ */
 addEventListener("load", () => {
@@ -1379,8 +1379,9 @@ function routeDeep(hash) {
     let moved = false;                // the visitor scrolled: stop landing
     ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
     const land = () => { const t = $(sel); if (!moved && t && location.hash === want && Math.abs(scrollY - at(t)) > 24) jumpTo(at(t)); };
-    // on a first load the page is sent back to the top when the loader lifts, after every
-    // image has loaded, at no fixed time: keep landing until the loader is gone and the
+    // the page can be sent back after landing: on a first load when the loader lifts, after
+    // every image has loaded, and on a page switch by the ScrollTrigger refresh that follows
+    // it (about 0.9 s later). Keep landing for at least 3 s, until the loader is gone and the
     // section has held for two checks (at most about 9 s)
     const lifted = () => { const l = $("#loader"); return !l || getComputedStyle(l).display === "none"; };
     setTimeout(() => {
@@ -1388,7 +1389,7 @@ function routeDeep(hash) {
       let held = 0, n = 0;
       const id = setInterval(() => { n++; land(); const t = $(sel);
         held = lifted() && t && Math.abs(scrollY - at(t)) <= 24 ? held + 1 : 0;
-        if (held >= 2 || moved || n > 30 || location.hash !== want) clearInterval(id); }, 300);
+        if ((held >= 2 && n >= 10) || moved || n > 30 || location.hash !== want) clearInterval(id); }, 300);
     }, 120);
   }
   return true;
