@@ -19,7 +19,7 @@ MANIFEST = {
     "proj-roboeye":     r"cad\RoboEye\Visual-Inerial Kit 1.png",
     "proj-faseeh":      r"cad\FASEEH\Untitled.png",
     "proj-amir":        r"cad\AMIR\AMIR (6).jpg",
-    "proj-robohotel":   r"cad\RoboHotel\AMIR (10).jpg",
+    "proj-robohotel":   r"cad\RoboHotel\AMIR (16).jpg",
     "proj-surveil":     r"photos\DSC00550.JPG",
     "proj-robofleet":   r"cad\RoboFleet\robofleet-warehouse.jpg",
     "proj-roadlines":   r"cad\RoadLines\journey\roadlines-j-assembly.jpg",  # the robot as built, Jun 2021; the cart render was not it (18 Nov 2026)
