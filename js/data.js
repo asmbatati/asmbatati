@@ -2798,8 +2798,9 @@ export const SHOWCASE = [
    An item may carry `img` (a slug built from media-drop/events/) with `cap`/`cap_ar`:
    a thumbnail beside it that opens in the lightbox (8 Dec 2026, WDS 2026 the first).
    `year: null` means the date was never recorded, NOT that it is undated — those
-   render a neutral dash and are listed at the end of their group. Six entries are
-   waiting on a year; fill them in rather than guessing.
+   render a neutral dash and are listed at the end of their group. Three entries are
+   waiting on a year; fill them in rather than guessing. (UVS 2024, the AI Exhibition,
+   the Education Expo and CDMA took their years from the research CV, 8 Dec 2026.)
    `coverage` is press/media mentions — links or clippings, added through the admin
    panel's media mode or straight into this array. */
 export const EVENTS = {
@@ -2819,8 +2820,8 @@ export const EVENTS = {
       what: "Presented an accepted paper", what_ar: "تقديم ورقة مقبولة", place: "Paris, France", place_ar: "باريس، فرنسا" },
     { g: "presented", year: 2024, title: "SmartTech 2024", title_ar: "SmartTech 2024",
       what: "Presented an accepted paper", what_ar: "تقديم ورقة مقبولة", place: "Morocco", place_ar: "المغرب" },
-    { g: "presented", year: null, title: "UVS Conference", title_ar: "مؤتمر UVS",
-      what: "Presented an accepted paper", what_ar: "تقديم ورقة مقبولة", place: "Oman", place_ar: "عُمان" },
+    { g: "presented", year: 2024, title: "UVS 2024", title_ar: "مؤتمر UVS 2024",
+      what: "Presented an accepted paper", what_ar: "تقديم ورقة مقبولة", place: "Muscat, Oman", place_ar: "مسقط، عُمان" },
     // ── expos ──
     { g: "expos", year: 2026, title: "World Defense Show 2026", title_ar: "معرض الدفاع العالمي 2026",
       what: "Represented Prince Sultan University at its booth, for four days", what_ar: "تمثيل جامعة الأمير سلطان في جناحها، أربعة أيام",
@@ -2838,11 +2839,11 @@ export const EVENTS = {
       what: "Organising committee member", what_ar: "عضو اللجنة المنظمة" },
     { g: "expos", year: 2022, title: "Saudi International AI & Cloud Tech Expo", title_ar: "المعرض السعودي الدولي للذكاء الاصطناعي وتقنيات الحوسبة السحابية",
       what: "Exhibited the RIOTU lab's work", what_ar: "عرض أعمال مختبر RIOTU" },
-    { g: "expos", year: null, title: "AI Exhibition", title_ar: "معرض الذكاء الاصطناعي",
+    { g: "expos", year: 2022, title: "AI Exhibition", title_ar: "معرض الذكاء الاصطناعي",
       what: "Represented Prince Sultan University", what_ar: "تمثيل جامعة الأمير سلطان" },
-    { g: "expos", year: null, title: "Education Expo", title_ar: "معرض التعليم",
+    { g: "expos", year: 2022, title: "Education Expo", title_ar: "معرض التعليم",
       what: "Represented Prince Sultan University", what_ar: "تمثيل جامعة الأمير سلطان" },
-    { g: "expos", year: null, title: "CDMA Conference", title_ar: "مؤتمر CDMA",
+    { g: "expos", year: 2022, title: "CDMA Conference", title_ar: "مؤتمر CDMA",
       what: "Represented Prince Sultan University", what_ar: "تمثيل جامعة الأمير سلطان" },
     // ── industry & developer ──
     { g: "industry", year: 2024, title: "7th ROS Developers Day", title_ar: "يوم مطوّري ROS السابع",
