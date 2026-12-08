@@ -124,7 +124,7 @@ export const FEATURED = {
 };
 
 export const STATS = [
-  { n: "10", label: "peer-reviewed papers", label_ar: "أبحاث محكّمة" },
+  { n: "11", label: "peer-reviewed papers", label_ar: "أبحاث محكّمة" },
   { n: "2", label: "industrial designs granted", label_ar: "تصميمان صناعيّان" },
   { n: "6+", label: "years in robotics", label_ar: "سنوات في الروبوتات" },
   { n: "8", label: "robots designed & built", label_ar: "روبوتات صُمّمت وبُنيت" },
@@ -1179,8 +1179,8 @@ export const PROJECT_JOURNEYS = {
         d: "Nothing is recorded as filed; the code is public.",
         d_ar: "لم يُسجَّل شيء على أنّه قُدِّم؛ والشيفرة عامة." },
       market: { rec: "full", when: "Jul 2026", when_ar: "يوليو ٢٠٢٦",
-        d: "The paper was accepted and presented at IEEE ICARM 2026 in Paris on 21 July 2026; its proceedings are in process. Both chapters, the survey and the CAD-to-mesh system, are accepted by Springer.",
-        d_ar: "قُبلت الورقة وعُرضت في مؤتمر IEEE ICARM 2026 في باريس في ٢١ يوليو ٢٠٢٦، ووقائعها قيد الإصدار. والفصلان، المسح ونظام تحويل CAD إلى شبكة، مقبولان لدى Springer." },
+        d: "The paper was presented at IEEE ICARM 2026 in Paris on 21 July 2026 and is published in the conference's IEEE proceedings (pp. 123–128). Both chapters, the survey and the CAD-to-mesh system, are accepted by Springer.",
+        d_ar: "عُرضت الورقة في مؤتمر IEEE ICARM 2026 في باريس في ٢١ يوليو ٢٠٢٦، ونُشرت في وقائع المؤتمر لدى IEEE (ص ١٢٣–١٢٨). والفصلان، المسح ونظام تحويل CAD إلى شبكة، مقبولان لدى Springer." },
       lessons: { rec: "full", when: "Oct 2026", when_ar: "أكتوبر ٢٠٢٦",
         d: "The extension grades the objects by physics rather than by geometric proxies. Next: the journal paper and the release of the dataset.",
         d_ar: "تقيّم التوسعة الأجسام بالفيزياء لا بالبدائل الهندسية. والتالي: الورقة الصحفية ونشر مجموعة البيانات." },
@@ -1784,8 +1784,8 @@ export const ACTIVE_PROJECTS = [
     org_ar: 'منظمة <a href="https://github.com/gen3d-research" target="_blank" rel="noopener">gen3d-research</a> على GitHub التي أديرها، و<a href="https://gen3d-research.github.io/3d_generator/" target="_blank" rel="noopener">صفحة المشروع</a>',
     aim: "Give robots in simulation an endless supply of objects they can really grasp, generated without a dataset or a GPU and judged by physics rather than by look.",
     aim_ar: "أن تجد الروبوتات في المحاكاة أجسامًا لا تنفد تستطيع الإمساك بها فعلًا، تُولَّد دون مجموعة بيانات ولا معالج رسوميات، وتُقيَّم بالفيزياء لا بالشكل.",
-    out: "An IEEE ICARM 2026 paper, presented in Paris; two Springer chapters accepted (a survey of generative AI for meshes and CAD, and a CAD-to-mesh system); the generator public, version 2 with 19 primitive types and 105 archetypes.",
-    out_ar: "ورقة في IEEE ICARM 2026 عُرضت في باريس؛ وفصلان مقبولان لدى Springer (مسح للذكاء التوليدي للشبكات وCAD، ونظام لتحويل CAD إلى شبكة)؛ والمولِّد عام، نسخته الثانية بـ١٩ نوعًا من المكوّنات الأوّلية و١٠٥ أنماط.",
+    out: "An IEEE ICARM 2026 paper, presented in Paris and published in its proceedings; two Springer chapters accepted (a survey of generative AI for meshes and CAD, and a CAD-to-mesh system); the generator public, version 2 with 19 primitive types and 105 archetypes.",
+    out_ar: "ورقة في IEEE ICARM 2026 عُرضت في باريس ونُشرت في وقائعه؛ وفصلان مقبولان لدى Springer (مسح للذكاء التوليدي للشبكات وCAD، ونظام لتحويل CAD إلى شبكة)؛ والمولِّد عام، نسخته الثانية بـ١٩ نوعًا من المكوّنات الأوّلية و١٠٥ أنماط.",
     next: "The journal extension, which tests the objects by physics, and the release of the dataset.",
     next_ar: "التوسعة الصحفية التي تختبر الأجسام بالفيزياء، ونشر مجموعة البيانات.",
     state: "Active", state_ar: "جارٍ",
@@ -1809,8 +1809,8 @@ export const PAPERS = [
     doi: "https://doi.org/10.1109/UVS59630.2024.10467173", tag: "Tracking" },
 ];
 
-export const RESEARCH_NOTE = "13 published (10 peer-reviewed + 1 Springer chapter + 2 preprints) · 4 accepted (incl. 2 Springer chapters) · 4 under review · 5 uncredited framework contributions.";
-export const RESEARCH_NOTE_AR = "١٣ منشورة (١٠ محكّمة + فصل كتاب من Springer + نسختان أوّليتان) · ٤ مقبولة (منها فصلا كتابين من Springer) · ٤ قيد المراجعة · ٥ مساهمات إطارية غير منسوبة.";
+export const RESEARCH_NOTE = "14 published (11 peer-reviewed + 1 Springer chapter + 2 preprints) · 3 accepted (incl. 2 Springer chapters) · 4 under review · 5 uncredited framework contributions.";
+export const RESEARCH_NOTE_AR = "١٤ منشورة (١١ محكّمة + فصل كتاب من Springer + نسختان أوّليتان) · ٣ مقبولة (منها فصلا كتابين من Springer) · ٤ قيد المراجعة · ٥ مساهمات إطارية غير منسوبة.";
 
 /* ── The path so far: education + career milestones (2018 → now) ──
    Drives the glowing scroll-path on Home. kind: edu | work | milestone | next. */
@@ -2089,8 +2089,8 @@ export const ORGS = [
   { name: "gen3d-research", handle: "gen3d-research", role: "Generative 3D for robot manipulation",
     role_ar: "التوليد ثلاثي الأبعاد للمناولة الروبوتية",
     tie: "GitHub organization", tie_ar: "منظمة على GitHub",
-    desc: "The dataset-free 3D object generation work behind the IEEE ICARM 2026 paper, accepted and presented, and its public code.",
-    desc_ar: "عمل توليد الأجسام ثلاثية الأبعاد دون مجموعات بيانات، خلف ورقة IEEE ICARM 2026 المقبولة والمعروضة، وشيفرتها العامة.",
+    desc: "The dataset-free 3D object generation work behind the IEEE ICARM 2026 paper, presented and published, and its public code.",
+    desc_ar: "عمل توليد الأجسام ثلاثية الأبعاد دون مجموعات بيانات، خلف ورقة IEEE ICARM 2026 المعروضة والمنشورة، وشيفرتها العامة.",
     url: "https://github.com/gen3d-research", site: "https://gen3d-research.github.io/3d_generator/" },
   { name: "Al-Khwarizmi Fellowship", handle: null, role: "Fellowship for Saudi researchers & builders",
     role_ar: "زمالة للباحثين والصنّاع السعوديين",
@@ -2297,8 +2297,8 @@ export const WEBWORK = [
     tech: ["Vanilla JS", "Vercel", "Python pipeline", "Plotly"], live: "https://ros-database.vercel.app/", repo: "https://github.com/asmbatati/awesome-ros",
     tag: "Research tool", tag_ar: "أداة بحثية" },
   { id: "gen3d-ros2", title: "Generative 3D Objects for Manipulation", title_ar: "توليد أجسام ثلاثية الأبعاد للمناولة",
-    blurb: "The project page for my ICARM 2026 submission: generating 3D objects for robot manipulation with no dataset at all — parametric primitives scored for stability and graspability, exported to URDF for MoveIt 2 and Gazebo.",
-    blurb_ar: "صفحة المشروع لورقتي المقدَّمة إلى ICARM 2026: توليد أجسام ثلاثية الأبعاد للمناولة الروبوتية دون أي مجموعة بيانات — أشكال أوليّة بارامترية تُقيَّم وفق الاستقرار وقابلية الإمساك، ثم تُصدَّر بصيغة URDF إلى MoveIt 2 وGazebo.",
+    blurb: "The project page for my ICARM 2026 paper: generating 3D objects for robot manipulation with no dataset at all — parametric primitives scored for stability and graspability, exported to URDF for MoveIt 2 and Gazebo.",
+    blurb_ar:"صفحة المشروع لورقتي المنشورة في ICARM 2026: توليد أجسام ثلاثية الأبعاد للمناولة الروبوتية دون أي مجموعة بيانات — أشكال أوليّة بارامترية تُقيَّم وفق الاستقرار وقابلية الإمساك، ثم تُصدَّر بصيغة URDF إلى MoveIt 2 وGazebo.",
     tech: ["ROS 2", "MoveIt 2", "Gazebo", "Cross-Entropy"], live: "https://gen3d-research.github.io/3d_generator/", repo: "https://github.com/gen3d-research/3d_generator",
     tag: "Paper page", tag_ar: "صفحة بحث" },
   { id: "safemrs", title: "SAFEMRS — Safety for Multi-Robot LLM Plans", title_ar: "SAFEMRS — سلامة خطط الروبوتات المتعددة",
@@ -2455,6 +2455,17 @@ export const PUBS = [
   author = {Abdelkader, Mohamed and Jarraya, Imen and Gabr, Khaled and Al-Batati, Abdulrahman S. and AlMusalami, Abdullah and Alahmed, Fatimah and Boulila, Wadii},
   doi = {10.1016/j.engappai.2026.114430}
 }` },
+  { title: "Generative 3D Object Modeling for Robust Robot Manipulation in ROS 2",
+    status: "published", type: "Conference", venue: "2026 Int. Conf. on Advanced Robotics and Mechatronics (ICARM), IEEE", rank: "", impact: "",
+    doi: "https://doi.org/10.1109/ICARM69740.2026.11774720", project: "https://gen3d-research.github.io/3d_generator/", year: 2026, date: "Jul 2026", role: "1st author", role_ar: "المؤلف الأول",
+    taxo: "gen3d", tags: ["generative 3D", "manipulation", "ROS 2"],
+    abstract: "Generating 3D object models on demand to make ROS 2 robot manipulation robust to novel, unseen objects.",
+    abstract_ar: "توليد مجسّمات ثلاثية الأبعاد عند الطلب لجعل مناولة الروبوت في ROS 2 صلبة أمام أجسام جديدة.", bibtex: `@inproceedings{2026_Generative3DObject_albatati,
+  title = {Generative {3D} Object Modeling for Robust Robot Manipulation in {ROS} 2},
+  booktitle = {2026 International Conference on Advanced Robotics and Mechatronics (ICARM)},
+  author = {Al-Batati, Abdulrahman S. and Alhabashi, Yasser and Gabr, Khaled and Sibaee, Serry and Abdelkader, Mohamed and Boulila, Wadii},
+  publisher = {IEEE}, date = {2026-07}, pages = {123--128}, doi = {10.1109/ICARM69740.2026.11774720}
+}` },
   { title: "ROSNavBench: An Automated Benchmarking Framework for Systematic Planner–Controller Selection in Mobile Robotics",
     status: "published", type: "Journal", venue: "Robotics, MDPI, vol. 15, no. 10", rank: "", impact: "",
     doi: "https://doi.org/10.3390/robotics15100186", project: "", year: 2026, date: "Sep 2026",
@@ -2536,12 +2547,6 @@ export const PUBS = [
     taxo: "agentic", tags: ["agentic framework", "ROS 2", "multi-robot"],
     abstract: "A modular ROS 2 agentic framework for heterogeneous multi-robot systems, bridging embodied AI agents with real robot fleets.",
     abstract_ar: "إطار وكلائي معياري بـROS 2 لمنظومات روبوتات غير متجانسة، يربط وكلاء الذكاء المُجسّد بأساطيل الروبوتات.", bibtex: "" },
-  { title: "Generative 3D Object Modeling for Robust Robot Manipulation in ROS 2",
-    status: "accepted", type: "Conference", venue: "2026 Int. Conf. on Advanced Robotics and Mechatronics (ICARM)", rank: "", impact: "",
-    doi: "", project: "https://gen3d-research.github.io/3d_generator/", year: 2026, date: "2026", role: "1st author", role_ar: "المؤلف الأول",
-    taxo: "gen3d", tags: ["generative 3D", "manipulation", "ROS 2"],
-    abstract: "Generating 3D object models on demand to make ROS 2 robot manipulation robust to novel, unseen objects.",
-    abstract_ar: "توليد مجسّمات ثلاثية الأبعاد عند الطلب لجعل مناولة الروبوت في ROS 2 صلبة أمام أجسام جديدة.", bibtex: "" },
   { title: "BézierVLA: Parameter-Efficient Continuous Trajectory Prediction for Vision-Language Navigation",
     status: "accepted", type: "Conference", venue: "2026 IEEE 38th Int. Conf. on Tools with Artificial Intelligence (ICTAI)", rank: "", impact: "",
     doi: "", project: "", year: 2026, date: "Nov 2026", role: "2nd author", role_ar: "ثاني المؤلفين",
@@ -2973,9 +2978,6 @@ export const GALLERY = {
       { file: "amir-2023-deck.glb", look: "cad", group: "AMIR", group_ar: "عامر", name: "AMIR — the bare deck, 2023", name_ar: "عامر — المنصّة المكشوفة، ٢٠٢٣",
         note: "The base with a flat deck and no shell on top.",
         note_ar: "القاعدة بمنصّة مسطّحة دون غلاف فوقها." },
-      { file: "amir-2022.glb", look: "cad", group: "AMIR", group_ar: "عامر", name: "AMIR — the frozen model, August 2022", name_ar: "عامر — النموذج المجمَّد، أغسطس ٢٠٢٢",
-        note: "The robot's assembly as frozen in August 2022, the summer it was built and driven.",
-        note_ar: "تجميعة الروبوت كما جُمّدت في أغسطس ٢٠٢٢، صيفَ بنائه وتشغيله." },
       { file: "taer-vtol.glb", look: "cad", group: "TA'ER", group_ar: "«طائر»", name: "TA'ER VTOL — the detailed final design, January 2023", name_ar: "«طائر» — التصميم النهائي المفصّل، يناير ٢٠٢٣",
         note: "The lab's VTOL as designed by the remote team: fuselage, wings, the two booms with their lift rotors, the inverted-V tail and the gimbal. Bolts, nuts, cables and harnesses are left out. The aircraft WootTech built differs in shape.",
         note_ar: "طائرة المختبر العمودية كما صمّمها الفريق عن بُعد: جسم الطائرة والجناحان والذراعان بمراوح الرفع والذيل المقلوب على شكل V والجيمبال. وقد حُذفت البراغي والصواميل والكابلات والأسلاك. والطائرة التي صنّعتها WootTech تختلف في شكلها." },
