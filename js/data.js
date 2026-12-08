@@ -2795,6 +2795,8 @@ export const SHOWCASE = [
 ];
 
 /* ── Events, expos and press (Gallery page → Events emblem) ──
+   An item may carry `img` (a slug built from media-drop/events/) with `cap`/`cap_ar`:
+   a thumbnail beside it that opens in the lightbox (8 Dec 2026, WDS 2026 the first).
    `year: null` means the date was never recorded, NOT that it is undated — those
    render a neutral dash and are listed at the end of their group. Six entries are
    waiting on a year; fill them in rather than guessing.
@@ -2820,6 +2822,10 @@ export const EVENTS = {
     { g: "presented", year: null, title: "UVS Conference", title_ar: "مؤتمر UVS",
       what: "Presented an accepted paper", what_ar: "تقديم ورقة مقبولة", place: "Oman", place_ar: "عُمان" },
     // ── expos ──
+    { g: "expos", year: 2026, title: "World Defense Show 2026", title_ar: "معرض الدفاع العالمي 2026",
+      what: "Represented Prince Sultan University at its booth, for four days", what_ar: "تمثيل جامعة الأمير سلطان في جناحها، أربعة أيام",
+      place: "Riyadh, Saudi Arabia", place_ar: "الرياض، السعودية",
+      img: "ev-wds-2026", cap: "At Prince Sultan University's booth, World Defense Show 2026, Riyadh", cap_ar: "في جناح جامعة الأمير سلطان، معرض الدفاع العالمي 2026، الرياض" },
     { g: "expos", year: 2025, title: "Research Labs Expo", title_ar: "معرض مختبرات البحث",
       what: "Exhibited the RIOTU lab's work", what_ar: "عرض أعمال مختبر RIOTU" },
     { g: "expos", year: 2024, title: "Saudi Arabia AI & Drone Exhibition — first edition", title_ar: "المعرض السعودي للذكاء الاصطناعي والطائرات المسيّرة — النسخة الأولى",

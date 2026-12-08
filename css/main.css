@@ -558,6 +558,10 @@ h1,h2,h3,h4 { font-family: var(--disp); font-weight: 600; line-height: 1.08; let
 .ev-item:last-child { border-bottom: 0; }
 .ev-year { flex: none; width: 4.2ch; font-family: var(--disp); font-size: 1.05rem; font-weight: 600; color: var(--green-2); font-variant-numeric: tabular-nums; }
 .ev-nodate .ev-year { color: var(--dim); }
+.ev-body { flex: 1; }
+.ev-ph { flex: none; align-self: center; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: none; cursor: zoom-in; line-height: 0; }
+.ev-ph img { width: 64px; height: 84px; object-fit: cover; display: block; }
+.md-list .ev-ph { display: block; margin-top: .45rem; }
 .ev-body { min-width: 0; }
 .ev-body b { font-family: var(--disp); font-size: 1.02rem; color: var(--green-0); font-weight: 600; }
 .ev-body b a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

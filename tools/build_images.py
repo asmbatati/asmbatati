@@ -60,6 +60,14 @@ for _proj in ("AMIR", "RoboEye", "RoadLines", "iHunter", "TAER", "FASEEH", "Robo
                     _slug = "amir-j-build-" + _slug[3:11]
                 MANIFEST.setdefault(_slug, os.path.join("cad", _proj, "journey", _f))
 
+# Events (8 Dec 2026): every photo in events/ becomes a slug by its stem, screened by hand first.
+_d = os.path.join(SRC_BASE, "events")
+if os.path.isdir(_d):
+    for _f in sorted(os.listdir(_d)):
+        _stem, _ext = os.path.splitext(_f)
+        if _ext.lower() in (".jpg", ".jpeg", ".png"):
+            MANIFEST.setdefault(_stem.lower().replace(" ", "-"), os.path.join("events", _f))
+
 WIDTHS = [("w480", 480), ("w960", 960), ("w1600", 1600)]
 
 

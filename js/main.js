@@ -6,8 +6,8 @@
 
 import { PROFILE, STATS, RESEARCH_STATS, SITEMAP, SHOWCASE, EVENTS, PROJECTS, ACTIVE_PROJECTS, JOURNEY, ROBOTS, PRINTS, PATENTS, SKILLS, REPOS, ORGS,
          TEACHING, QUALS, EDUCATION, PUBS, TAXONOMY, ARCH, RESEARCH_MAP, RESEARCH_PLATES, WEBWORK, WEBWORK_GROUPS, WEBWORK_STANDALONE,
-         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=82";
-import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=82";
+         RESEARCH_NOTE, RESEARCH_NOTE_AR, MINDMAPS, I18N, IMG, PROJECT_JOURNEYS, JOURNEY_STAGES, FEATURED, GALLERY } from "./data.js?v=83";
+import { renderGallery, openGalleryCat, openGalleryHub, mountHomeAssemblies, stopHomeAssemblies } from "./gallery.js?v=83";
 
 const gsap = window.gsap, ST = window.ScrollTrigger;
 gsap.registerPlugin(ST);
@@ -473,9 +473,9 @@ function openMedia(m) {
   } else if (m.kind === "events") {
     const rows = g => EVENTS.items.filter(i => i.g === g.id).sort((a, b) => (b.year || 0) - (a.year || 0));
     const press = (EVENTS.coverage || []).filter(x => x.url);
-    showCard(`${head}${EVENTS.groups.map(g => { const r = rows(g); return r.length ? `<h4 class="md-sub">${escH(pick(g, "label"))}</h4>
-      <ul class="md-list">${r.map(i => `<li><span class="md-yr">${i.year || t.ev_undated}</span><span><b>${escH(pick(i, "title"))}</b> — ${escH(pick(i, "what"))}${i.place ? ` · ${escH(pick(i, "place"))}` : ""}</span></li>`).join("")}</ul>` : ""; }).join("")}
-      ${press.length ? `<h4 class="md-sub">${t.ev_press}</h4><ul class="md-list">${press.map(x => `<li><span class="md-yr">${x.year || ""}</span><span><a href="${x.url}" target="_blank" rel="noopener">${escH(pick(x, "title"))} ↗</a> · ${escH(pick(x, "outlet"))}</span></li>`).join("")}</ul>` : ""}`, true);
+    bindEventPhotos(showCard(`${head}${EVENTS.groups.map(g => { const r = rows(g); return r.length ? `<h4 class="md-sub">${escH(pick(g, "label"))}</h4>
+      <ul class="md-list">${r.map(i => `<li><span class="md-yr">${i.year || t.ev_undated}</span><span><b>${escH(pick(i, "title"))}</b> — ${escH(pick(i, "what"))}${i.place ? ` · ${escH(pick(i, "place"))}` : ""}${i.img ? `<button type="button" class="ev-ph" data-img="${i.img}" aria-label="${escH(pick(i, "cap"))}"><img src="${IMG(i.img, "w480")}" alt="" loading="lazy"></button>` : ""}</span></li>`).join("")}</ul>` : ""; }).join("")}
+      ${press.length ? `<h4 class="md-sub">${t.ev_press}</h4><ul class="md-list">${press.map(x => `<li><span class="md-yr">${x.year || ""}</span><span><a href="${x.url}" target="_blank" rel="noopener">${escH(pick(x, "title"))} ↗</a> · ${escH(pick(x, "outlet"))}</span></li>`).join("")}</ul>` : ""}`, true));
   } else if (m.kind === "awards") {
     showCard(`${head}<div class="gaw-grid">${QUALS.awards.map(a => `<article class="gaw-card"><span class="gaw-year">${a.year}</span><b>${escH(pick(a, "title"))}</b><p>${escH(pick(a, "org"))}</p></article>`).join("")}</div>`, true);
   } else if (m.kind === "posts") {
@@ -581,6 +581,7 @@ function renderEvents() {
             <p>${pick(i, "what")}${i.place ? ` · <span class="ev-place">${pick(i, "place")}</span>` : ""}${i.org ? ` · ${pick(i, "org")}` : ""}</p>
             ${i.year ? "" : `<span class="ev-flag">${t.ev_undated}</span>`}
           </div>
+          ${i.img ? `<button type="button" class="ev-ph" data-img="${i.img}" aria-label="${escH(pick(i, "cap"))}"><img src="${IMG(i.img, "w480")}" alt="" loading="lazy"></button>` : ""}
         </li>`).join("") + `</ol></section>`;
   }).join("") + `
     <section class="ev-group">
@@ -592,6 +593,15 @@ function renderEvents() {
                 <p>${pick(c, "outlet") || ""}</p></div></li>`).join("") + `</ol>`
         : `<p class="ev-empty">${t.ev_press_soon}</p>`}
     </section>`;
+  bindEventPhotos(host);
+}
+
+// an event's photo opens in the lightbox, on the Gallery page and in Home's events card
+function bindEventPhotos(root) {
+  root.querySelectorAll(".ev-ph").forEach(b => b.addEventListener("click", () => {
+    const it = EVENTS.items.find(x => x.img === b.dataset.img);
+    if (it) openLightbox([{ id: it.img, cap: it.cap, cap_ar: it.cap_ar }], 0);
+  }));
 }
 
 let openEmblem = null;
@@ -1195,7 +1205,7 @@ function paintVisits() {
    mount the (hidden) editor. Dynamic-imported + best-effort, so a Supabase/CDN
    failure can never break the public site. ── */
 const rerender = () => { applyLang(); requestAnimationFrame(() => ST.refresh()); };
-import("./admin.js?v=82").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
+import("./admin.js?v=83").then(m => { m.initContent(rerender); m.mountAdmin(rerender); }).catch(e => console.warn("[admin] disabled:", e));
 
 /* ════════════ MOTION ════════════ */
 addEventListener("load", () => {
