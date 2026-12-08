@@ -97,7 +97,7 @@ export const FEATURED = {
     { q: "FLIGHTGEN", img: "paper-flightgen" },
     { q: "D2DTracker", img: "ihunter-j-d2dtracker" },
   ],
-  projects: ["proj-amir", "proj-vtol-build", "proj-roadlines", "ap-shuttle", "ap-ihunter", "ap-rpw", "ap-gps-denied", "proj-roboeye", "proj-agridrone"],
+  projects: ["proj-amir", "proj-vtol-build", "proj-roadlines", "ap-shuttle", "ap-ihunter", "ap-rpw", "ap-gps-denied", "ap-quadrorl", "proj-roboeye", "proj-agridrone"],
   modeling: [
     { run: "sim-uav-px4" }, { run: "sim-ihunter-mission" }, { run: "sim-construct-rmf" },
     // no clip of DelibFlow is on the drive yet: its card opens the project's docs
@@ -1735,7 +1735,7 @@ export const ACTIVE_PROJECTS = [
     fund: "SAR 30K · PSU SEED", fund_ar: "٣٠ ألف ريال · منحة SEED من جامعة الأمير سلطان",
     state: "Phase 1 complete", state_ar: "اكتملت المرحلة الأولى",
     tech: ["Interception", "Tracking", "ROS 2"] },
-  { id: "ap-quadrorl", title: "QuadroRL", title_ar: "كوادرو-آر إل", cover: "go2-j-gazebo",
+  { id: "ap-quadrorl", title: "QuadroRL", title_ar: "كوادرو-آر إل", cover: "go2-j-gazebo", kind: "Learned quadruped walking", kind_ar: "مشي متعلَّم لروبوت رباعي", year: "2026–",
     blurb: "Sim-to-real transfer for a Unitree Go2 quadruped: policies trained in simulation that survive real, difficult terrain.",
     blurb_ar: "نقل التعلّم من المحاكاة إلى الواقع لروبوت Unitree Go2 الرباعي: سياسات تُدرَّب في المحاكاة وتصمد على تضاريس واقعية صعبة.",
     lead: "Fatimah Alahmed", lead_ar: "فاطمة الأحمد",
