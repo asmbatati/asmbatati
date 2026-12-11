@@ -43,7 +43,7 @@ on conflict (id) do nothing;
 
 -- After running this, in the dashboard also:
 --   Authentication → URL Configuration → add these to "Redirect URLs":
---     https://asmbatati.vercel.app/**   and   http://localhost:4176/**
+--     https://asmbatati.com/**   and   https://asmbatati.vercel.app/**   and   http://localhost:4176/**
 --   (so the email sign-in link can return to the site)
 --   Optional — Authentication → Email Templates → Magic Link: make sure it
 --   contains {{ .Token }} if you'd rather type a 6-digit code than click a link.
