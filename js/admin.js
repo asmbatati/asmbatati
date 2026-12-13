@@ -31,8 +31,8 @@
    shared by four sites and `photos` already belongs to Maha Lens.
    ═══════════════════════════════════════════════════════════════════ */
 
-import * as DATA from "./data.js?v=88";
-import { mountCaptcha, isCaptchaError } from "./captcha.js?v=88";
+import * as DATA from "./data.js?v=89";
+import { mountCaptcha, isCaptchaError } from "./captcha.js?v=89";
 
 const SB_URL = "https://pvconwkeshzoovchvzqm.supabase.co";
 const SB_KEY = "sb_publishable_P2yIjpSw7vCSm8uWhkKixw_ZGbdB7jJ";
@@ -295,7 +295,7 @@ export function mountAdmin(rerender) {
       if (!em) return;
       msg("Sending…");
       const { error } = await captcha.withToken(captchaToken =>
-        sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, captchaToken } }));
+        sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false, captchaToken } }));
       if (error) return msg(isCaptchaError(error) ? "Couldn't check that you're a person. Reload the page and try again." : error.message);
       box.querySelector(".admin-step2").hidden = false;
       msg("Code sent — check your inbox (or click the link in the email).", true);
