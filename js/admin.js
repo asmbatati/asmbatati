@@ -31,7 +31,8 @@
    shared by four sites and `photos` already belongs to Maha Lens.
    ═══════════════════════════════════════════════════════════════════ */
 
-import * as DATA from "./data.js?v=87";
+import * as DATA from "./data.js?v=88";
+import { mountCaptcha, isCaptchaError } from "./captcha.js?v=88";
 
 const SB_URL = "https://pvconwkeshzoovchvzqm.supabase.co";
 const SB_KEY = "sb_publishable_P2yIjpSw7vCSm8uWhkKixw_ZGbdB7jJ";
@@ -274,7 +275,10 @@ export function mountAdmin(rerender) {
     renderEditor(email);
   }
 
+  // The bot check of the shared Supabase project (js/captcha.js); remounted with each login form.
+  let captcha = null;
   function renderLogin() {
+    captcha?.remove();
     box.innerHTML = `
       <p class="admin-note">Sign in with your email to edit the site. You'll get a one-time code.</p>
       <input class="admin-in" id="adEmail" type="email" placeholder="you@email.com" value="${OWNER}">
@@ -283,13 +287,16 @@ export function mountAdmin(rerender) {
         <input class="admin-in" id="adCode" inputmode="numeric" placeholder="6-digit code">
         <button class="admin-btn accent" id="adVerify">Verify &amp; edit</button>
       </div>
+      <div class="admin-captcha"></div>
       <div class="admin-msg"></div>`;
+    captcha = mountCaptcha(box.querySelector(".admin-captcha"));
     box.querySelector("#adSend").addEventListener("click", async () => {
       const em = box.querySelector("#adEmail").value.trim();
       if (!em) return;
       msg("Sending…");
-      const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
-      if (error) return msg(error.message);
+      const { error } = await captcha.withToken(captchaToken =>
+        sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, captchaToken } }));
+      if (error) return msg(isCaptchaError(error) ? "Couldn't check that you're a person. Reload the page and try again." : error.message);
       box.querySelector(".admin-step2").hidden = false;
       msg("Code sent — check your inbox (or click the link in the email).", true);
     });
