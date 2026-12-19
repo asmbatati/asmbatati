@@ -15,9 +15,7 @@
 import * as THREE from "three";
 import { STLLoader } from "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/loaders/STLLoader.js";
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/loaders/GLTFLoader.js";
-// the models are meshopt-compressed (DATA v90, 14 Dec 2026: 76 → 26 MB per deploy); both loaders need the decoder
-import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/libs/meshopt_decoder.module.js";
-import { GALLERY, REPOS, IMG } from "./data.js?v=90";
+import { GALLERY, REPOS, IMG } from "./data.js?v=91";
 
 const qs = s => document.querySelector(s);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
@@ -310,7 +308,7 @@ function assemblyScene(host, list, intro) {
   host.append(nav); host.append(el("p", "gp-hint center", T.gp_asm_hint));
   if (!sc) return;
   sc.camera.position.set(0, 1.25, 3.6); sc.camera.lookAt(0, 0, 0);
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), slider = nav.querySelector("input"), toggle = nav.querySelector(".asm-toggle");
+  const loader = new GLTFLoader(), slider = nav.querySelector("input"), toggle = nav.querySelector(".asm-toggle");
   // the button (18 Nov 2026) explodes or reassembles in one click; the slider stays for partway
   const setToggle = open => { toggle.textContent = open ? T.gp_assemble_btn : T.gp_explode_btn; toggle.setAttribute("aria-pressed", String(open)); };
   let current = null, parts = [], idx = 0, rot = 0.6, vel = 0, dragging = false, px = 0, token = 0, ex = 0, exTarget = 0, touched = false;
@@ -679,7 +677,7 @@ function trophyScene(host, trophies, intro) {
     // pedestal + gold ring
     sc.root.add(mesh(new THREE.CylinderGeometry(0.95, 1.12, 0.34, 56), new THREE.MeshStandardMaterial({ color: 0x161a1f, roughness: 0.85 }), 0, -1.05, 0));
     sc.root.add(mesh(new THREE.CylinderGeometry(0.97, 0.97, 0.02, 56), new THREE.MeshStandardMaterial({ color: 0xb6803a, roughness: 0.4, metalness: 0.5 }), 0, -0.87, 0));
-    const stlLoader = new STLLoader(), gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const stlLoader = new STLLoader(), gltfLoader = new GLTFLoader();
     let current = null, idx = 0, rot = 0, vel = 0, dragging = false, px = 0, token = 0;
     const mat = new THREE.MeshStandardMaterial({ color: 0x4f9b74, roughness: 0.42, metalness: 0.12 });
     // scale + centre an object into the trophy pose, then swap it in
